@@ -1,0 +1,28 @@
+# Build directories
+build/
+out/
+vcpkg_installed/
+Testing/
+
+# Visual Studio / IDE
+.vs/
+*.user
+*.suo
+*.sln.docstates
+*.opensdf
+*.sdf
+*.ipch
+*.pdb
+*.ilk
+*.tlog
+*.lastbuildstate
+
+# Compiled binaries & artifacts
+*.exe
+*.dll
+*.lib
+*.obj
+*.res
+*.aps
+*.log
+CMakeUserPresets.json

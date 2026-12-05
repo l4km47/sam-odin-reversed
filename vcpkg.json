@@ -1,0 +1,12 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "sam-odin",
+  "version-string": "3.14.1",
+  "description": "Modernized C++17 Odin3 firmware downloader core library and MFC desktop frontend",
+  "dependencies": [
+    "zlib",
+    "lz4",
+    "cryptopp",
+    "gtest"
+  ]
+}

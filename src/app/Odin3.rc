@@ -1,0 +1,387 @@
+#pragma code_page(65001)
+#include "Resource.h"
+#include <windows.h>
+
+// Icons and Status Bitmaps
+IDR_MAINFRAME   ICON    "res/Odin3.ico"
+IDB_STATUS_130  BITMAP  "res/bitmap_130.bmp"
+IDB_STATUS_131  BITMAP  "res/bitmap_131.bmp"
+IDB_STATUS_132  BITMAP  "res/bitmap_132.bmp"
+IDB_STATUS_133  BITMAP  "res/bitmap_133.bmp"
+IDB_STATUS_134  BITMAP  "res/bitmap_134.bmp"
+IDB_STATUS_135  BITMAP  "res/bitmap_135.bmp"
+IDB_STATUS_136  BITMAP  "res/bitmap_136.bmp"
+IDB_STATUS_138  BITMAP  "res/bitmap_138.bmp"
+IDB_STATUS_139  BITMAP  "res/bitmap_139.bmp"
+
+// Manifest (UTF-8 XML extracted from RT_MANIFEST 1)
+1 24 "res/Odin3.manifest"
+
+// Dialogs
+IDD_ABOUTBOX DIALOGEX 0, 0, 338, 185
+STYLE 0x80C800C8
+CAPTION "Odin3 정보"
+FONT 9, "MS Shell Dlg", 0, 0, 0x1
+BEGIN
+    CONTROL "#128", -1, "Static", 0x50000003, 14, 14, 20, 20
+    CONTROL "Odin3, 버전", -1, "Static", 0x50020080, 42, 14, 38, 8
+    CONTROL "Copyright (C) Samsung Electronics.  All rights reserved.", -1, "Static", 0x50020000, 42, 26, 114, 8
+    CONTROL "확인", 1, "Button", 0x50030001, 281, 42, 50, 14
+    CONTROL "", 1070, "Static", 0x50020080, 84, 14, 38, 8
+    CONTROL "Open source Licenses", 2, "Button", 0x50030001, 7, 42, 96, 14
+    CONTROL "", 1087, "Edit", 0x40B100C4, 7, 61, 324, 117
+END
+
+IDD_ODIN3_DIALOG DIALOGEX 0, 0, 1039, 334
+STYLE 0x92CA00C8
+EXSTYLE 0x00040010
+CAPTION "Odin3"
+FONT 8, "MS Shell Dlg", 400, 0, 0x0
+BEGIN
+    CONTROL "", 1100, "msctls_progress32", 0x50800000, 14, 59, 69, 14
+    CONTROL "", 1101, "msctls_progress32", 0x50800000, 84, 59, 69, 14
+    CONTROL "", 1102, "msctls_progress32", 0x50800000, 154, 59, 69, 14
+    CONTROL "", 1103, "msctls_progress32", 0x50800000, 224, 59, 69, 14
+    CONTROL "", 1104, "msctls_progress32", 0x50800000, 294, 59, 69, 14
+    CONTROL "", 1105, "msctls_progress32", 0x50800000, 364, 59, 69, 14
+    CONTROL "", 1106, "msctls_progress32", 0x50800000, 434, 59, 69, 14
+    CONTROL "", 1107, "msctls_progress32", 0x50800000, 504, 59, 69, 14
+    CONTROL "Exit", 1030, "Button", 0x50010000, 490, 303, 81, 21
+    CONTROL "Start", 1028, "Button", 0x50010000, 304, 303, 82, 21
+    CONTROL "Reset", 1029, "Button", 0x50010000, 391, 303, 81, 21
+    CONTROL "PIT", 1035, "Button", 0x44010000, 18, 146, 143, 18
+    CONTROL "", 1041, "Edit", 0x44800880, 17, 168, 199, 18
+    CONTROL "Tips - How to download HOME binary", -1, "Button", 0x50000007, 228, 109, 352, 44
+    CONTROL "", 1034, "Button", 0x50000C03, 239, 159, 9, 18
+    CONTROL "BL", 1039, "Button", 0x50010001, 257, 159, 61, 18
+    CONTROL "", 1045, "Edit", 0x50800880, 325, 159, 250, 18
+    CONTROL "", 1031, "Button", 0x50000C03, 239, 181, 8, 18
+    CONTROL "AP", 1036, "Button", 0x50010000, 257, 181, 61, 18
+    CONTROL "", 1042, "Edit", 0x50800880, 324, 181, 251, 18
+    CONTROL "", 1032, "Button", 0x50000C03, 239, 203, 9, 18
+    CONTROL "CP", 1037, "Button", 0x50010000, 257, 203, 61, 18
+    CONTROL "", 1043, "Edit", 0x50800880, 325, 203, 250, 18
+    CONTROL "", 1033, "Button", 0x50000C03, 239, 225, 9, 18
+    CONTROL "CSC", 1038, "Button", 0x50010000, 257, 225, 61, 18
+    CONTROL "", 1044, "Edit", 0x50800880, 325, 225, 250, 18
+    CONTROL "Mass D/L ▶", 1040, "Button", 0x50010000, 510, 270, 61, 18
+    CONTROL "", 1062, "Static", 0x50020201, 14, 17, 68, 38, 0x00000020
+    CONTROL "", 1063, "Static", 0x50020201, 86, 17, 68, 38, 0x00000020
+    CONTROL "", 1064, "Static", 0x50020201, 156, 17, 68, 38, 0x00000020
+    CONTROL "", 1065, "Static", 0x50020201, 226, 17, 68, 38, 0x00000020
+    CONTROL "", 1066, "Static", 0x50020201, 296, 16, 68, 38, 0x00000020
+    CONTROL "", 1067, "Static", 0x50020201, 366, 17, 68, 38, 0x00000020
+    CONTROL "", 1068, "Static", 0x50020201, 436, 16, 68, 38, 0x00000020
+    CONTROL "", 1069, "Static", 0x50020201, 506, 16, 68, 38, 0x00000020
+    CONTROL "#139", 1054, "Static", 0x5000090E, 13, 16, 69, 40
+    CONTROL "#139", 1055, "Static", 0x5000080E, 86, 16, 69, 40
+    CONTROL "#139", 1056, "Static", 0x5000080E, 155, 16, 69, 40
+    CONTROL "#139", 1057, "Static", 0x5000080E, 226, 16, 69, 40
+    CONTROL "#139", 1058, "Static", 0x5000080E, 296, 16, 69, 40
+    CONTROL "#139", 1059, "Static", 0x5000080E, 366, 16, 69, 40
+    CONTROL "#139", 1060, "Static", 0x5000080E, 435, 16, 69, 40
+    CONTROL "#139", 1061, "Static", 0x5000080E, 506, 16, 69, 40
+    CONTROL "#138", 1300, "Static", 0x5000080E, 14, 87, 69, 14
+    CONTROL "#138", 1301, "Static", 0x5000080E, 84, 87, 69, 14
+    CONTROL "#138", 1302, "Static", 0x5000080E, 154, 87, 69, 14
+    CONTROL "#138", 1303, "Static", 0x5000080E, 224, 87, 69, 14
+    CONTROL "#138", 1304, "Static", 0x5000080E, 294, 87, 69, 14
+    CONTROL "#138", 1305, "Static", 0x5000080E, 364, 87, 69, 14
+    CONTROL "#138", 1306, "Static", 0x5000080E, 434, 87, 69, 14
+    CONTROL "#138", 1307, "Static", 0x5000080E, 504, 87, 69, 14
+    CONTROL "", -1, "Static", 0x50000010, 234, 294, 344, 1
+    CONTROL "", 1047, "Button", 0x50000C03, 238, 247, 9, 18
+    CONTROL "USERDATA", 1048, "Button", 0x50010000, 257, 247, 61, 18
+    CONTROL "", 1049, "Edit", 0x50800880, 324, 247, 250, 18
+    CONTROL "", 1108, "msctls_progress32", 0x50800000, 585, 6, 69, 12
+    CONTROL "", 1109, "msctls_progress32", 0x50800000, 585, 33, 69, 12
+    CONTROL "", 1110, "msctls_progress32", 0x50800000, 585, 60, 69, 12
+    CONTROL "", 1111, "msctls_progress32", 0x50800000, 585, 87, 69, 12
+    CONTROL "", 1112, "msctls_progress32", 0x50800000, 585, 114, 69, 12
+    CONTROL "", 1113, "msctls_progress32", 0x50800000, 585, 141, 69, 12
+    CONTROL "", 1114, "msctls_progress32", 0x50800000, 585, 168, 69, 12
+    CONTROL "", 1115, "msctls_progress32", 0x50800000, 585, 195, 69, 12
+    CONTROL "", 1116, "msctls_progress32", 0x50800000, 585, 222, 69, 12
+    CONTROL "", 1117, "msctls_progress32", 0x50800000, 585, 249, 69, 12
+    CONTROL "", 1118, "msctls_progress32", 0x50800000, 585, 276, 69, 12
+    CONTROL "", 1119, "msctls_progress32", 0x50800000, 585, 303, 69, 12
+    CONTROL "#138", 1308, "Static", 0x5000080E, 585, 19, 69, 13
+    CONTROL "#138", 1309, "Static", 0x5000080E, 585, 46, 69, 13
+    CONTROL "#138", 1310, "Static", 0x5000080E, 585, 73, 69, 13
+    CONTROL "#138", 1311, "Static", 0x5000080E, 585, 100, 69, 13
+    CONTROL "#138", 1312, "Static", 0x5000080E, 585, 127, 69, 13
+    CONTROL "#138", 1313, "Static", 0x5000080E, 585, 154, 69, 13
+    CONTROL "#138", 1314, "Static", 0x5000080E, 585, 181, 69, 13
+    CONTROL "#138", 1315, "Static", 0x5000080E, 585, 208, 69, 13
+    CONTROL "#138", 1316, "Static", 0x5000080E, 585, 235, 69, 13
+    CONTROL "#138", 1317, "Static", 0x5000080E, 585, 262, 69, 13
+    CONTROL "#138", 1318, "Static", 0x5000080E, 585, 289, 69, 13
+    CONTROL "#138", 1319, "Static", 0x5000080E, 585, 316, 69, 13
+    CONTROL "", 1120, "msctls_progress32", 0x50800000, 659, 6, 69, 12
+    CONTROL "", 1121, "msctls_progress32", 0x50800000, 659, 33, 69, 12
+    CONTROL "", 1122, "msctls_progress32", 0x50800000, 659, 60, 69, 12
+    CONTROL "", 1123, "msctls_progress32", 0x50800000, 659, 87, 69, 12
+    CONTROL "", 1124, "msctls_progress32", 0x50800000, 659, 114, 69, 12
+    CONTROL "", 1125, "msctls_progress32", 0x50800000, 659, 141, 69, 12
+    CONTROL "", 1126, "msctls_progress32", 0x50800000, 659, 168, 69, 12
+    CONTROL "", 1127, "msctls_progress32", 0x50800000, 659, 195, 69, 12
+    CONTROL "", 1128, "msctls_progress32", 0x50800000, 659, 222, 69, 12
+    CONTROL "", 1129, "msctls_progress32", 0x50800000, 659, 249, 69, 12
+    CONTROL "", 1130, "msctls_progress32", 0x50800000, 659, 276, 69, 12
+    CONTROL "", 1131, "msctls_progress32", 0x50800000, 659, 303, 69, 12
+    CONTROL "#138", 1320, "Static", 0x5000080E, 659, 19, 69, 13
+    CONTROL "#138", 1321, "Static", 0x5000080E, 659, 46, 69, 13
+    CONTROL "#138", 1322, "Static", 0x5000080E, 659, 73, 69, 13
+    CONTROL "#138", 1323, "Static", 0x5000080E, 659, 100, 69, 13
+    CONTROL "#138", 1324, "Static", 0x5000080E, 659, 127, 69, 13
+    CONTROL "#138", 1325, "Static", 0x5000080E, 659, 154, 69, 13
+    CONTROL "#138", 1326, "Static", 0x5000080E, 659, 181, 69, 13
+    CONTROL "#138", 1327, "Static", 0x5000080E, 659, 208, 69, 13
+    CONTROL "#138", 1328, "Static", 0x5000080E, 659, 235, 69, 13
+    CONTROL "#138", 1329, "Static", 0x5000080E, 659, 262, 69, 13
+    CONTROL "#138", 1330, "Static", 0x5000080E, 659, 289, 69, 13
+    CONTROL "#138", 1331, "Static", 0x5000080E, 659, 316, 69, 13
+    CONTROL "", 1132, "msctls_progress32", 0x50800000, 733, 6, 69, 12
+    CONTROL "", 1133, "msctls_progress32", 0x50800000, 733, 33, 69, 12
+    CONTROL "", 1134, "msctls_progress32", 0x50800000, 733, 60, 69, 12
+    CONTROL "", 1135, "msctls_progress32", 0x50800000, 733, 87, 69, 12
+    CONTROL "", 1136, "msctls_progress32", 0x50800000, 733, 114, 69, 12
+    CONTROL "", 1137, "msctls_progress32", 0x50800000, 733, 141, 69, 12
+    CONTROL "", 1138, "msctls_progress32", 0x50800000, 733, 168, 69, 12
+    CONTROL "", 1139, "msctls_progress32", 0x50800000, 733, 195, 69, 12
+    CONTROL "", 1140, "msctls_progress32", 0x50800000, 733, 222, 69, 12
+    CONTROL "", 1141, "msctls_progress32", 0x50800000, 733, 249, 69, 12
+    CONTROL "", 1142, "msctls_progress32", 0x50800000, 733, 276, 69, 12
+    CONTROL "", 1143, "msctls_progress32", 0x50800000, 733, 303, 69, 12
+    CONTROL "#138", 1332, "Static", 0x5000080E, 733, 19, 69, 13
+    CONTROL "#138", 1333, "Static", 0x5000080E, 733, 46, 69, 13
+    CONTROL "#138", 1334, "Static", 0x5000080E, 733, 73, 69, 13
+    CONTROL "#138", 1335, "Static", 0x5000080E, 733, 100, 69, 13
+    CONTROL "#138", 1336, "Static", 0x5000080E, 733, 127, 69, 13
+    CONTROL "#138", 1337, "Static", 0x5000080E, 733, 154, 69, 13
+    CONTROL "#138", 1338, "Static", 0x5000080E, 733, 181, 69, 13
+    CONTROL "#138", 1339, "Static", 0x5000080E, 733, 208, 69, 13
+    CONTROL "#138", 1340, "Static", 0x5000080E, 733, 235, 69, 13
+    CONTROL "#138", 1341, "Static", 0x5000080E, 733, 262, 69, 13
+    CONTROL "#138", 1342, "Static", 0x5000080E, 733, 289, 69, 13
+    CONTROL "#138", 1343, "Static", 0x5000080E, 733, 316, 69, 13
+    CONTROL "", 1144, "msctls_progress32", 0x50800000, 807, 6, 69, 12
+    CONTROL "", 1145, "msctls_progress32", 0x50800000, 807, 33, 69, 12
+    CONTROL "", 1146, "msctls_progress32", 0x50800000, 807, 60, 69, 12
+    CONTROL "", 1147, "msctls_progress32", 0x50800000, 807, 87, 69, 12
+    CONTROL "", 1148, "msctls_progress32", 0x50800000, 807, 114, 69, 12
+    CONTROL "", 1149, "msctls_progress32", 0x50800000, 807, 141, 69, 12
+    CONTROL "", 1150, "msctls_progress32", 0x50800000, 807, 168, 69, 12
+    CONTROL "", 1151, "msctls_progress32", 0x50800000, 807, 195, 69, 12
+    CONTROL "", 1152, "msctls_progress32", 0x50800000, 807, 222, 69, 12
+    CONTROL "", 1153, "msctls_progress32", 0x50800000, 807, 249, 69, 12
+    CONTROL "", 1154, "msctls_progress32", 0x50800000, 807, 276, 69, 12
+    CONTROL "", 1155, "msctls_progress32", 0x50800000, 807, 303, 69, 12
+    CONTROL "#138", 1344, "Static", 0x5000080E, 807, 19, 69, 13
+    CONTROL "#138", 1345, "Static", 0x5000080E, 807, 46, 69, 13
+    CONTROL "#138", 1346, "Static", 0x5000080E, 807, 73, 69, 13
+    CONTROL "#138", 1347, "Static", 0x5000080E, 807, 100, 69, 13
+    CONTROL "#138", 1348, "Static", 0x5000080E, 807, 127, 69, 13
+    CONTROL "#138", 1349, "Static", 0x5000080E, 807, 154, 69, 13
+    CONTROL "#138", 1350, "Static", 0x5000080E, 807, 181, 69, 13
+    CONTROL "#138", 1351, "Static", 0x5000080E, 807, 208, 69, 13
+    CONTROL "#138", 1352, "Static", 0x5000080E, 807, 235, 69, 13
+    CONTROL "#138", 1353, "Static", 0x5000080E, 807, 262, 69, 13
+    CONTROL "#138", 1354, "Static", 0x5000080E, 807, 289, 69, 13
+    CONTROL "#138", 1355, "Static", 0x5000080E, 807, 316, 69, 13
+    CONTROL "", 1156, "msctls_progress32", 0x50800000, 880, 6, 69, 12
+    CONTROL "", 1157, "msctls_progress32", 0x50800000, 880, 33, 69, 12
+    CONTROL "", 1158, "msctls_progress32", 0x50800000, 880, 60, 69, 12
+    CONTROL "", 1159, "msctls_progress32", 0x50800000, 880, 87, 69, 12
+    CONTROL "", 1160, "msctls_progress32", 0x50800000, 880, 114, 69, 12
+    CONTROL "", 1161, "msctls_progress32", 0x50800000, 880, 141, 69, 12
+    CONTROL "", 1162, "msctls_progress32", 0x50800000, 880, 168, 69, 12
+    CONTROL "", 1163, "msctls_progress32", 0x50800000, 880, 195, 69, 12
+    CONTROL "", 1164, "msctls_progress32", 0x50800000, 880, 222, 69, 12
+    CONTROL "", 1165, "msctls_progress32", 0x50800000, 880, 249, 69, 12
+    CONTROL "", 1166, "msctls_progress32", 0x50800000, 880, 276, 69, 12
+    CONTROL "", 1167, "msctls_progress32", 0x50800000, 880, 303, 69, 12
+    CONTROL "#138", 1356, "Static", 0x5000080E, 880, 19, 69, 13
+    CONTROL "#138", 1357, "Static", 0x5000080E, 880, 46, 69, 13
+    CONTROL "#138", 1358, "Static", 0x5000080E, 880, 73, 69, 13
+    CONTROL "#138", 1359, "Static", 0x5000080E, 880, 100, 69, 13
+    CONTROL "#138", 1360, "Static", 0x5000080E, 880, 127, 69, 13
+    CONTROL "#138", 1361, "Static", 0x5000080E, 880, 154, 69, 13
+    CONTROL "#138", 1362, "Static", 0x5000080E, 880, 181, 69, 13
+    CONTROL "#138", 1363, "Static", 0x5000080E, 880, 208, 69, 13
+    CONTROL "#138", 1364, "Static", 0x5000080E, 880, 235, 69, 13
+    CONTROL "#138", 1365, "Static", 0x5000080E, 880, 262, 69, 13
+    CONTROL "#138", 1366, "Static", 0x5000080E, 880, 289, 69, 13
+    CONTROL "#138", 1367, "Static", 0x5000080E, 880, 316, 69, 13
+    CONTROL "", 1168, "msctls_progress32", 0x50800000, 954, 6, 69, 12
+    CONTROL "", 1169, "msctls_progress32", 0x50800000, 954, 33, 69, 12
+    CONTROL "", 1170, "msctls_progress32", 0x50800000, 954, 60, 69, 12
+    CONTROL "", 1171, "msctls_progress32", 0x50800000, 954, 87, 69, 12
+    CONTROL "", 1172, "msctls_progress32", 0x50800000, 954, 114, 69, 12
+    CONTROL "", 1173, "msctls_progress32", 0x50800000, 954, 141, 69, 12
+    CONTROL "", 1174, "msctls_progress32", 0x50800000, 954, 168, 69, 12
+    CONTROL "", 1175, "msctls_progress32", 0x50800000, 954, 195, 69, 12
+    CONTROL "", 1176, "msctls_progress32", 0x50800000, 954, 222, 69, 12
+    CONTROL "", 1177, "msctls_progress32", 0x50800000, 954, 249, 69, 12
+    CONTROL "", 1178, "msctls_progress32", 0x50800000, 954, 276, 69, 12
+    CONTROL "", 1179, "msctls_progress32", 0x50800000, 954, 303, 69, 12
+    CONTROL "#138", 1368, "Static", 0x5000080E, 954, 19, 69, 13
+    CONTROL "#138", 1369, "Static", 0x5000080E, 954, 46, 69, 13
+    CONTROL "#138", 1370, "Static", 0x5000080E, 954, 73, 69, 13
+    CONTROL "#138", 1371, "Static", 0x5000080E, 954, 100, 69, 13
+    CONTROL "#138", 1372, "Static", 0x5000080E, 954, 127, 69, 13
+    CONTROL "#138", 1373, "Static", 0x5000080E, 954, 154, 69, 13
+    CONTROL "#138", 1374, "Static", 0x5000080E, 954, 181, 69, 13
+    CONTROL "#138", 1375, "Static", 0x5000080E, 954, 208, 69, 13
+    CONTROL "#138", 1376, "Static", 0x5000080E, 954, 235, 69, 13
+    CONTROL "#138", 1377, "Static", 0x5000080E, 954, 262, 69, 13
+    CONTROL "#138", 1378, "Static", 0x5000080E, 954, 289, 69, 13
+    CONTROL "#138", 1379, "Static", 0x5000080E, 954, 316, 69, 13
+    CONTROL "", 1027, "RichEdit20W", 0x54A038C4, 17, 134, 202, 185
+    CONTROL " Re-Partition", 1018, "Button", 0x44000C03, 29, 169, 56, 10
+    CONTROL " Flash Lock", 1052, "Button", 0x44000C03, 29, 214, 56, 10
+    CONTROL " Auto Reboot", 1019, "Button", 0x44000C03, 29, 140, 55, 10
+    CONTROL " F. Reset Time", 1020, "Button", 0x44000C03, 29, 183, 62, 10
+    CONTROL "DeviceInfo", 1021, "Button", 0x44000C03, 29, 198, 48, 12
+    CONTROL " Nand Erase", 1051, "Button", 0x44000C03, 29, 154, 55, 10
+    CONTROL "", 1073, "ComboBox", 0x44210103, 67, 275, 26, 90
+    CONTROL "AutoStart", 1077, "Static", 0x44020200, 29, 277, 34, 12, 0x08001000
+    CONTROL "RTN for Sprint", 1070, "Button", 0x44000C03, 124, 141, 56, 10
+    CONTROL "Decompress Data", 1071, "Button", 0x44000C03, 29, 229, 73, 10
+    CONTROL "How to download HOME binary", 1078, "Static", 0x50020000, 264, 119, 276, 28
+    CONTROL "Reboot download if possible", 1075, "Button", 0x44010000, 94, 290, 99, 16
+    CONTROL "", 1076, "SysTabControl32", 0x54000000, 13, 117, 211, 208
+    CONTROL "ID:COM", -1, "Button", 0x50000007, 9, 77, 567, 29
+    CONTROL "", 1053, "Button", 0x50000007, 5, 7, 571, 101
+END
+
+IDD_GUNZIP_DIALOG DIALOGEX 0, 0, 390, 46
+STYLE 0x80800048
+CAPTION ""
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL "Cancel", 2, "Button", 0x50010000, 331, 7, 52, 18
+    CONTROL "", 1079, "msctls_progress32", 0x50800000, 7, 27, 376, 12
+    CONTROL "Static", 1080, "Static", 0x50028200, 16, 7, 281, 16
+END
+
+IDR_ACCELERATOR ACCELERATORS
+BEGIN
+    83, 1039, VIRTKEY, ALT, NOINVERT
+    67, 1038, VIRTKEY, ALT, NOINVERT
+    80, 1036, VIRTKEY, ALT, NOINVERT
+    77, 1037, VIRTKEY, ALT, NOINVERT
+    83, 1028, VIRTKEY, CONTROL, NOINVERT
+    82, 1029, VIRTKEY, CONTROL, NOINVERT
+    69, 1030, VIRTKEY, CONTROL, NOINVERT
+END
+
+STRINGTABLE
+BEGIN
+    101   "Odin3 정보(&A)..."
+    102   "Can't open the serial(COM) port."
+    103   "Can't open the specified file."
+    104   "There is no PIT partition."
+    105   "Complete(Write) operation failed."
+    106   "Re-Partition operation failed."
+    107   "Cable disconnected."
+    108   "There is no memory."
+    109   "MD5 hash value is invalid."
+    110   "Lock operation failed."
+    111   "Check for update"
+    112   "FAIL! (DeviceInfo)"
+    113   "FAIL! (Ext4)"
+    114   "FAIL! (Size)"
+    115   "FAIL! (Auth)"
+    116   "FAIL! (Write)"
+    117   "FAIL! (Erase)"
+    118   "FAIL! (WP)"
+    61440 "열기"
+    61441 "다른 이름으로 저장"
+    61442 "모든 파일 (*.*)"
+    61443 "제목 없음"
+    61446 "이름 없는 파일"
+    61457 "숨기기(&H)"
+    61472 "해당 오류 메시지가 없습니다."
+    61473 "지원되지 않는 작업을 시도했습니다."
+    61474 "필요한 리소스를 사용할 수 없습니다."
+    61475 "메모리가 부족합니다."
+    61476 "알 수 없는 오류가 발생했습니다."
+    61477 "잘못된 인수가 발견되었습니다."
+    61696 "잘못된 파일 이름입니다."
+    61697 "문서를 열지 못했습니다."
+    61698 "문서를 저장하지 못했습니다."
+    61699 "%1의 변경 사항을 저장하시겠습니까?"
+    61700 "빈 문서를 만들지 못했습니다."
+    61701 "파일이 너무 커서 열 수 없습니다."
+    61702 "인쇄 작업을 시작할 수 없습니다."
+    61703 "도움말을 시작하지 못했습니다."
+    61704 "내부 응용 프로그램 오류입니다."
+    61705 "명령을 실행하지 못했습니다."
+    61706 "메모리가 부족하여 작업을 수행할 수 없습니다."
+    61707 "시스템 레지스트리 항목은 제거하고 INI 파일(있을 경우)은 삭제했습니다."
+    61708 "일부 시스템 레지스트리 항목(또는 INI 파일)이 제거되지 않았습니다."
+    61709 "이 프로그램에는 이 시스템에 없는 %Ts 파일이 필요합니다."
+    61710 "이 프로그램이 없는 내보내기 %Ts(파일 s%에 있음)에 연결되어 있습니다. 이 컴퓨터에 %Ts의 호환되지 않는 버전이 있을 수 있습니다."
+    61712 "정수를 입력하십시오."
+    61713 "숫자를 입력하십시오."
+    61714 "%1에서 %2 사이의 정수를 입력하십시오."
+    61715 "%1에서 %2 사이의 숫자를 입력하십시오."
+    61716 "%1자 이내로 입력하십시오."
+    61717 "단추를 선택하십시오."
+    61718 "0에서 255 사이의 정수를 입력하십시오."
+    61719 "양의 정수를 입력하십시오."
+    61720 "날짜 및/또는 시간을 입력하십시오."
+    61721 "통화를 입력하십시오."
+    61722 "GUID를 입력하십시오."
+    61723 "시간을 입력하십시오."
+    61724 "날짜를 입력하십시오."
+    61728 "예기치 않은 파일 형식입니다."
+    61729 "%1\n이 파일을 찾을 수 없습니다.\n경로 및 파일 이름을 정확하게 지정했는지 확인하십시오."
+    61730 "대상 디스크 드라이브가 꽉 찼습니다."
+    61731 "%1을(를) 읽을 수 없습니다. 다른 사용자가 열었습니다."
+    61732 "%1에 쓸 수 없습니다. 읽기 전용이거나 다른 사용자가 열었습니다."
+    61733 "%1을(를) 읽는 동안 예기치 않은 오류가 발생했습니다."
+    61734 "%1을(를) 쓰는 동안 예기치 않은 오류가 발생했습니다."
+    61744 "%1: %2\n스크립트를 계속 실행하시겠습니까?"
+    61745 "예외 디스패치: %1"
+    61836 "쓰기 전용 속성을 읽을 수 없습니다."
+    61837 "읽기 전용 속성에 쓸 수 없습니다."
+    61840 "메일 시스템 지원 프로그램을 로드할 수 없습니다."
+    61841 "메일 시스템 DLL이 잘못되었습니다."
+    61842 "[메일 보내기]로 메시지를 보내지 못했습니다."
+    61856 "오류가 발생하지 않았습니다."
+    61857 "%1에 액세스하는 동안 알 수 없는 오류가 발생했습니다."
+    61858 "%1을(를) 찾을 수 없습니다."
+    61859 "%1에 잘못된 경로가 있습니다."
+    61860 "열려 있는 파일이 너무 많아서 %1을(를) 열 수 없습니다."
+    61861 "%1 액세스가 거부되었습니다."
+    61862 "잘못된 파일 핸들이 %1과(와) 연결되어 있습니다."
+    61863 "%1은(는) 현재 디렉터리이므로 제거할 수 없습니다."
+    61864 "디렉터리가 꽉 차서 %1을(를) 만들 수 없습니다."
+    61865 "%1에서 찾지 못했습니다."
+    61866 "%1에 액세스하는 동안 하드웨어 입/출력(I/O) 오류가 발생했습니다."
+    61867 "%1에 액세스하는 동안 공유 위반이 발생했습니다."
+    61868 "%1에 액세스하는 동안 잠금 위반이 발생했습니다."
+    61869 "%1에 액세스하는 동안 디스크가 꽉 찼습니다."
+    61870 "%1의 끝을 지나서 액세스하려고 했습니다."
+    61872 "오류가 발생하지 않았습니다."
+    61873 "%1에 액세스하는 동안 알 수 없는 오류가 발생했습니다."
+    61874 " %1을(를) 읽는 동안 쓰려고 했습니다."
+    61875 "%1의 끝을 지나서 액세스하려고 했습니다."
+    61876 "%1을(를) 쓰는 동안 읽으려고 했습니다."
+    61877 "%1에 잘못된 형식이 있습니다."
+    61878 "%1에 예기치 않은 개체가 있습니다."
+    61879 "%1에 잘못된 스키마가 있습니다."
+    61888 "픽셀"
+    62177 "확인 표시 안 함"
+    62178 "확인 표시"
+    62179 "혼합"
+    62180 "하나 이상의 자동 저장 문서가 있습니다."
+    62181 "현재 열려 있는 문서보다 더 최근에 저장된 문서이므로 응용 프로그램을 닫기 전에 변경된 내용이 들어 있습니다."
+    62182 "이러한 자동 저장 문서를 복구하시겠습니까?"
+    62183 "자동 저장 문서를 복구하도록 선택할 경우 원본 문서를 덮어쓰도록 명시적으로 자동 저장 문서를 저장해야 합니다. 자동 저장 버전을 복구하지 않도록 선택할 경우 자동 저장 문서는 삭제됩니다."
+    62184 "자동 저장 문서 복구\n명시적으로 저장된 버전 대신 자동 저장 버전 열기"
+    62185 "자동 저장 문서 복구 안 함\n마지막으로 명시적으로 저장한 문서 버전 사용"
+    62186 "%Ts [복구됨]"
+END
